@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Rijuu ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #fceef5;
+            background-image: radial-gradient(#ffb3c1 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            max-width: 350px;
+            border: 1px solid #ffccd5;
+        }
+        .heart-icon { font-size: 60px; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        h1 { color: #ff4d6d; font-size: 2rem; margin: 0; }
+        .days { font-size: 4rem; color: #ff4d6d; font-weight: bold; margin: 10px 0; display: block; }
+        p { color: #7a7a7a; font-style: italic; margin-bottom: 30px; }
+        
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+        #secret-message {
+            display: none;
+            margin-top: 30px;
+            line-height: 1.8;
+            color: #444;
+            font-size: 1.05rem;
+            animation: fadeIn 2s ease-in;
+            text-align: left;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+
+    <div class="container">
+        <div class="heart-icon">🌸</div>
+        <h1>Rijuu</h1>
+        <span class="days">100</span>
+        <p>Days of falling for you...</p>
+        
+        <button id="giftBtn" onclick="openGift()">Click for You, Rijuu</button>
+        
+        <div id="secret-message">
+            My dearest Rijuu,<br><br>
+            They say 100 days is just a beginning, but with you, every single day has felt like a lifetime of happiness. Like spring snow, you came into my life so gently yet changed everything around me. <br><br>
+            Thank you for being my peace, my laughter, and my favorite person. These 100 days are just the first page of our story. I love you more than words can say. ❤️
+        </div>
+    </div>
+
+    <script>
+        function openGift() {
+            // Play Music
+            var audio = document.getElementById("bgMusic");
+            audio.play();
+
+            // Confetti
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#ffccd5', '#ffffff']
+            });
+
+            // Reveal Message
+            document.getElementById('secret-message').style.display = 'block';
+            document.getElementById('giftBtn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
